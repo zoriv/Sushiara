@@ -1,0 +1,10 @@
+# Forzar el lenguaje correcto en GitHub Linguist
+*.php linguist-language=PHP
+*.phtml linguist-language=PHP
+
+# Marcar documentacion binaria como documentacion
+*.odt linguist-documentation
+*.pdf linguist-documentation
+
+# Marcar recursos estaticos como vendored/documentacion cuando no representan logica principal
+recursos/imagenes/* linguist-vendored
