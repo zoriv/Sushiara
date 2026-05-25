@@ -1,0 +1,48 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuracion de editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Temporales y cache
+*.tmp
+*.temp
+*.log
+cache/
+tmp/
+temp/
+
+# Dependencias si en algun momento se usan
+vendor/
+node_modules/
+
+# Variables de entorno y configuraciones locales
+.env
+.env.local
+.env.*.local
+
+# Backups
+*.bak
+*.backup
+*.old
+
+# Archivos comprimidos innecesarios
+*.zip
+*.rar
+*.7z
+
+# Capturas o pruebas temporales
+capturas_temporales/
+pruebas/
+
+# Archivos generados por herramientas
+.phpunit.result.cache
+coverage/
+
+# No subir datos locales exportados accidentalmente
+*.sql.bak

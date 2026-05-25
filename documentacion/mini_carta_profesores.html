@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Triptico Shushiara</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+
+        :root {
+            --negro: #101010;
+            --rojo: #c91f24;
+            --gris: #555555;
+            --linea: #d9d9d9;
+            --fondo: #ffffff;
+            --suave: #f5f5f5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #eeeeee;
+            color: var(--negro);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .hoja {
+            position: relative;
+            width: 297mm;
+            height: 210mm;
+            margin: 0 auto;
+            padding: 9mm;
+            overflow: hidden;
+            background: var(--fondo);
+        }
+
+        /* Marca de agua general del folleto: se ve el logo, pero no molesta a la lectura. */
+        .hoja::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('../recursos/imagenes/logo-shushiara.svg?v=transparente-1') center center / 118mm auto no-repeat;
+            opacity: 0.055;
+            z-index: 0;
+        }
+
+        /* Lineas suaves para saber por donde se podria plegar el documento. */
+        .plegado-uno,
+        .plegado-dos {
+            position: absolute;
+            top: 9mm;
+            bottom: 9mm;
+            width: 1px;
+            border-left: 1px dashed #cfcfcf;
+            z-index: 1;
+        }
+
+        .plegado-uno {
+            left: 99mm;
+        }
+
+        .plegado-dos {
+            left: 198mm;
+        }
+
+        .triptico {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8mm;
+            height: 192mm;
+        }
+
+        .panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 192mm;
+            padding: 7mm;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--linea);
+        }
+
+        .panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--rojo);
+        }
+
+        .panel.portada {
+            background: rgba(16, 16, 16, 0.95);
+            color: #ffffff;
+            border-color: var(--negro);
+        }
+
+        .logo-portada {
+            width: 104px;
+            height: 104px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.35));
+        }
+
+        .subtitulo {
+            margin: 0 0 8px;
+            color: var(--rojo);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .portada .subtitulo {
+            color: #ffffff;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 42px;
+            line-height: 0.9;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            font-size: 24px;
+            line-height: 0.98;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            margin: 14px 0 7px;
+            font-size: 12.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        p {
+            color: var(--gris);
+            font-size: 12px;
+            line-height: 1.43;
+        }
+
+        .portada p {
+            color: #eeeeee;
+        }
+
+        .lead {
+            margin-top: 12px;
+            font-size: 13.5px;
+            line-height: 1.42;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 15px;
+            color: var(--gris);
+            font-size: 12px;
+            line-height: 1.42;
+        }
+
+        li + li {
+            margin-top: 3px;
+        }
+
+        .bloque {
+            margin-top: 12px;
+            padding: 10px;
+            background: var(--suave);
+            border: 1px solid var(--linea);
+        }
+
+        .bloque.oscuro {
+            background: #181818;
+            color: #ffffff;
+            border-left: 5px solid var(--rojo);
+        }
+
+        .bloque.oscuro p {
+            color: #eeeeee;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            margin-top: 12px;
+        }
+
+        .dato {
+            padding: 9px;
+            background: #ffffff;
+            border: 1px solid var(--linea);
+        }
+
+        .dato strong {
+            display: block;
+            color: var(--rojo);
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .dato span {
+            display: block;
+            margin-top: 4px;
+            color: var(--gris);
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .qr-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin: 12px 0 13px;
+            padding: 15px;
+            background: var(--negro);
+            color: #ffffff;
+            border-left: 6px solid var(--rojo);
+        }
+
+        .qr-marco {
+            padding: 11px;
+            background: #ffffff;
+            border: 1px solid #ffffff;
+        }
+
+        .qr-marco img {
+            display: block;
+            width: 188px;
+            height: 188px;
+        }
+
+        .qr-texto {
+            color: #eeeeee;
+            font-size: 11px;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .mini-pie {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 2px solid currentColor;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .nota-final {
+            margin-top: auto;
+            padding: 9px;
+            background: var(--suave);
+            border: 1px solid var(--linea);
+            color: var(--gris);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+
+            .hoja {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="hoja">
+        <span class="plegado-uno"></span>
+        <span class="plegado-dos"></span>
+
+        <section class="triptico">
+            <article class="panel portada">
+                <div>
+                    <img class="logo-portada" src="../recursos/imagenes/logo-shushiara.svg?v=transparente-1" alt="Logo de Shushiara">
+                    <p class="subtitulo">Proyecto final 2DAW</p>
+                    <h1>Shushiara</h1>
+                    <p class="lead">Aplicacion web para un restaurante japones con pedidos online, reservas de mesa, pago simulado y administracion interna.</p>
+                </div>
+
+                <div class="bloque oscuro">
+                    <h3>Idea principal</h3>
+                    <p>El proyecto simula una web real de restaurante. El cliente puede consultar la carta, reservar mesa o realizar un pedido desde una interfaz clara, responsive y profesional.</p>
+                </div>
+
+                <div class="mini-pie">PHP puro + MySQL + JavaScript + Bootstrap</div>
+            </article>
+
+            <article class="panel">
+                <p class="subtitulo">Funcionamiento</p>
+                <h2>Que hace la aplicacion</h2>
+                <p>Shushiara esta pensada como una solucion completa para gestionar la parte publica y la parte interna de un restaurante de sushi.</p>
+
+                <h3>Funciones del cliente</h3>
+                <ul>
+                    <li>Consultar la carta online por categorias.</li>
+                    <li>Anadir productos al carrito.</li>
+                    <li>Elegir domicilio o recogida en local.</li>
+                    <li>Seleccionar fecha y hora dentro del horario real.</li>
+                    <li>Simular pago con tarjeta, Bizum o efectivo.</li>
+                    <li>Reservar mesa sin pago previo.</li>
+                </ul>
+
+                <div class="datos">
+                    <div class="dato"><strong>4,8/5</strong><span>Valoracion</span></div>
+                    <div class="dato"><strong>30-45</strong><span>Entrega</span></div>
+                    <div class="dato"><strong>5 EUR</strong><span>Envio</span></div>
+                    <div class="dato"><strong>12 EUR</strong><span>Minimo</span></div>
+                </div>
+
+                <div class="bloque">
+                    <h3>Administracion</h3>
+                    <p>El panel interno permite revisar pedidos y reservas, cambiar estados y mantener el control del restaurante mediante login protegido.</p>
+                </div>
+            </article>
+
+            <article class="panel">
+                <p class="subtitulo">Carta digital</p>
+                <h2>Escanea el QR</h2>
+                <p>Este codigo QR abre directamente la carta online. Es una funcionalidad pensada para mesas, mostrador o defensa del proyecto.</p>
+
+                <div class="qr-panel">
+                    <div class="qr-marco">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=20&data=http%3A%2F%2Flocalhost%2Fsushiara%2Fpaginas%2Fpedido.php" alt="Codigo QR de la carta online">
+                    </div>
+                    <p class="qr-texto">Carta online, carrito y pedidos</p>
+                </div>
+
+                <h3>Tecnologias utilizadas</h3>
+                <ul>
+                    <li>HTML5, CSS3 y Bootstrap para la interfaz.</li>
+                    <li>JavaScript puro para carrito, filtros y validaciones.</li>
+                    <li>PHP puro para servicios y administracion.</li>
+                    <li>PDO para conectar con MySQL de forma segura.</li>
+                    <li>phpMyAdmin para importar y revisar la base de datos.</li>
+                </ul>
+
+                <p class="nota-final">El QR permite mostrar una funcionalidad actual y realista: acceso rapido a la carta digital desde el movil.</p>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
